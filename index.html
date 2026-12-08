@@ -1,0 +1,1526 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tasbiul Islam Nibir</title>
+    <meta
+      name="claude:search"
+      content="A one-page academic profile website for a statistician applying to PhD programmes. Visitors use the top menu to jump to research interests, education, work history, projects, skills and contact details. It has a minimal white and grey layout with large Manrope headings and a portrait with a CV download button, similar to a university research group people page."
+    />
+    <meta
+      name="description"
+      content="Tasbiul Islam Nibir: statistician and applied researcher in development, humanitarian response, social protection and applied research."
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5/index.css"
+    />
+    <style>
+      /* Theme tokens carried over from the Twenty Twenty-Five template in the zip */
+      :root {
+        color-scheme: light;
+        --base: #ffffff;
+        --contrast: #111111;
+        --accent-4: #686868;
+        --band: #d2d2d2;
+        --line: color-mix(in srgb, currentColor 20%, transparent);
+        --fs-small: 0.875rem;
+        --fs-medium: clamp(1rem, 1rem + ((1vw - 0.2rem) * 0.196), 1.125rem);
+        --fs-large: clamp(
+          1.125rem,
+          1.125rem + ((1vw - 0.2rem) * 0.392),
+          1.375rem
+        );
+        --fs-xl: clamp(1.75rem, 1.75rem + ((1vw - 0.2rem) * 0.392), 2rem);
+        --fs-xxl: clamp(2.15rem, 2.15rem + ((1vw - 0.2rem) * 1.333), 3rem);
+        --sp-20: 10px;
+        --sp-30: 20px;
+        --sp-40: 30px;
+        --sp-50: clamp(30px, 5vw, 50px);
+        --sp-60: clamp(30px, 7vw, 70px);
+        --sp-70: clamp(50px, 7vw, 90px);
+        --sp-80: clamp(70px, 10vw, 140px);
+        --wide: 1340px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--base);
+        color: var(--contrast);
+        font-family:
+          "Manrope Variable",
+          Manrope,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        font-size: var(--fs-large);
+        font-weight: 300;
+        line-height: 1.4;
+        letter-spacing: -0.1px;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: currentColor;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.15em;
+      }
+      a:hover {
+        text-decoration: none;
+      }
+      p {
+        margin: 0;
+      }
+      strong {
+        font-weight: 700;
+      }
+      .wrap {
+        max-width: var(--wide);
+        margin: 0 auto;
+        padding: 0 var(--sp-50);
+      }
+
+      /* Header + navigation */
+      .navrow {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--base);
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.2s;
+      }
+      .navrow.scrolled {
+        border-bottom-color: var(--line);
+      }
+      .bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--sp-30);
+        padding-top: var(--sp-30);
+        padding-bottom: var(--sp-30);
+      }
+      .brand {
+        font-weight: 700;
+        font-size: var(--fs-medium);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.3em 1.2em;
+        font-size: clamp(0.95rem, 0.6rem + 0.75vw, 1.3rem);
+        font-weight: 400;
+      }
+      nav a {
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+        padding-bottom: 2px;
+        border-bottom: 1px solid transparent;
+      }
+      nav a:hover,
+      nav a.current {
+        border-bottom-color: currentColor;
+      }
+      .menu-btn {
+        display: none;
+        background: none;
+        border: 1px solid var(--contrast);
+        border-radius: 9999px;
+        font: inherit;
+        font-size: var(--fs-small);
+        font-weight: 500;
+        padding: 0.5em 1.1em;
+        cursor: pointer;
+        color: inherit;
+      }
+
+      /* Page title, as in the template */
+      h1.page-title {
+        font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin: var(--sp-60) 0 var(--sp-20);
+        padding-left: 25%;
+      }
+
+      /* Section bands (white / grey), same as the people cards */
+      section {
+        scroll-margin-top: 70px;
+      }
+      .band {
+        padding: var(--sp-60) var(--sp-50);
+      }
+      .band.grey {
+        background: var(--band);
+      }
+      .band > .inner {
+        max-width: var(--wide);
+        margin: 0 auto;
+      }
+      .cols {
+        display: flex;
+        gap: var(--sp-60) var(--sp-80);
+      }
+      .c65 {
+        flex-basis: 65%;
+        min-width: 0;
+      }
+      .c35 {
+        flex-basis: 35%;
+        min-width: 0;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+      .subtitle {
+        font-size: var(--fs-xxl);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+      .kicker {
+        font-size: var(--fs-small);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-weight: 500;
+        color: var(--accent-4);
+        margin-bottom: 0.4rem;
+      }
+      .grey .kicker {
+        color: #3d3d3d;
+      }
+      .lede {
+        font-size: var(--fs-large);
+      }
+      .roles {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        margin-top: 0.4rem;
+      }
+      .r {
+        text-align: right;
+        font-size: var(--fs-small);
+        font-weight: 400;
+      }
+
+      /* Portrait + button */
+      .portrait {
+        width: 240px;
+        max-width: 100%;
+        aspect-ratio: 0.75;
+        object-fit: cover;
+        display: block;
+        background: #e9e9e9;
+      }
+      .portrait-fallback {
+        width: 240px;
+        aspect-ratio: 0.75;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: #e9e9e9;
+        font-size: 3rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--contrast);
+        color: var(--base);
+        text-decoration: none;
+        border-radius: 9999px;
+        padding: 1rem 2.25rem;
+        font-size: var(--fs-medium);
+        font-weight: 400;
+        border: 1px solid var(--contrast);
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .btn:hover {
+        background: transparent;
+        color: var(--contrast);
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--contrast);
+        padding: 0.55rem 1.25rem;
+        font-size: var(--fs-small);
+      }
+      .btn.ghost:hover {
+        background: var(--contrast);
+        color: var(--base);
+      }
+      .links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        font-size: var(--fs-small);
+        font-weight: 400;
+      }
+
+      /* Figures row */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--sp-30);
+        margin-top: var(--sp-50);
+        border-top: 1px solid var(--line);
+        padding-top: var(--sp-40);
+      }
+      .stat b {
+        display: block;
+        font-size: var(--fs-xl);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .stat span {
+        font-size: var(--fs-small);
+        font-weight: 400;
+      }
+
+      /* Expertise */
+      .xp-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: var(--sp-40) var(--sp-50);
+        margin-top: var(--sp-40);
+      }
+      .xp-grid h3,
+      .entry h3,
+      .proj h3 {
+        font-size: var(--fs-large);
+        font-weight: 700;
+        margin: 0 0 0.4rem;
+        letter-spacing: -0.01em;
+      }
+      .xp-grid p {
+        font-size: var(--fs-medium);
+      }
+
+      /* Experience entries */
+      .entry {
+        display: flex;
+        gap: var(--sp-30) var(--sp-80);
+        padding: var(--sp-40) 0;
+        border-top: 1px solid var(--line);
+      }
+      .entry:first-of-type {
+        border-top: 0;
+        padding-top: var(--sp-30);
+      }
+      .entry .main {
+        flex-basis: 65%;
+        min-width: 0;
+      }
+      .entry .meta {
+        flex-basis: 35%;
+        text-align: right;
+        font-size: var(--fs-small);
+        font-weight: 400;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+      .entry .org {
+        font-size: var(--fs-medium);
+        font-weight: 500;
+        margin-bottom: 0.6rem;
+      }
+      ul.pts {
+        margin: 0;
+        padding-left: 1.1em;
+        font-size: var(--fs-medium);
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+      ul.pts li::marker {
+        color: var(--accent-4);
+      }
+
+      /* Projects */
+      .proj-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0 var(--sp-80);
+        margin-top: var(--sp-30);
+      }
+      .proj {
+        padding: var(--sp-40) 0;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .proj p {
+        font-size: var(--fs-medium);
+      }
+      .tags {
+        font-size: var(--fs-small);
+        font-weight: 400;
+        text-align: right;
+        color: #2b2b2b;
+      }
+      .proj .acts {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        margin-top: auto;
+      }
+
+      /* Education / skills */
+      .deg {
+        padding: var(--sp-30) 0;
+        border-top: 1px solid var(--line);
+      }
+      .deg:first-child {
+        border-top: 0;
+      }
+      .deg .r {
+        margin-top: 0.4rem;
+      }
+      ul.plain {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        font-size: var(--fs-medium);
+      }
+      ul.plain li {
+        padding-bottom: 0.55rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .skills {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--fs-medium);
+      }
+      .skills th {
+        text-align: left;
+        vertical-align: top;
+        font-weight: 700;
+        padding: 0.85rem 1.5rem 0.85rem 0;
+        white-space: nowrap;
+        width: 1%;
+      }
+      .skills td {
+        padding: 0.85rem 0;
+        font-weight: 400;
+      }
+      .skills tr {
+        border-top: 1px solid color-mix(in srgb, #111 22%, transparent);
+      }
+      .skills tr:first-child {
+        border-top: 0;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.4rem;
+      }
+      .chip {
+        border: 1px solid var(--contrast);
+        border-radius: 9999px;
+        padding: 0.35rem 0.9rem;
+        font-size: var(--fs-small);
+        font-weight: 400;
+      }
+
+      /* Contact + footer */
+      .contact-big {
+        font-size: var(--fs-xl);
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        word-break: break-word;
+      }
+      footer {
+        padding: var(--sp-50);
+        font-size: var(--fs-small);
+        font-weight: 400;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        max-width: var(--wide);
+        margin: 0 auto;
+        border-top: 1px solid var(--line);
+      }
+
+      @media (max-width: 900px) {
+        .proj-grid {
+          grid-template-columns: 1fr;
+        }
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 781px) {
+        .cols,
+        .entry {
+          flex-direction: column;
+        }
+        .entry .meta {
+          text-align: left;
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 0.2rem 1rem;
+          order: -1;
+        }
+        .r,
+        .tags {
+          text-align: left;
+        }
+        .proj .acts {
+          justify-content: flex-start;
+        }
+        #home .c35 {
+          order: -1;
+        }
+        .menu-btn {
+          display: inline-block;
+        }
+        nav {
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 100%;
+          background: var(--base);
+          border-bottom: 1px solid var(--line);
+          display: none;
+          padding: var(--sp-30) var(--sp-50) var(--sp-40);
+        }
+        nav.open {
+          display: block;
+        }
+        nav ul {
+          flex-direction: column;
+          align-items: flex-end;
+          font-size: var(--fs-large);
+          gap: 0.5rem;
+        }
+        .skills th {
+          white-space: normal;
+          width: auto;
+          display: block;
+          padding-bottom: 0.2rem;
+        }
+        .skills td {
+          display: block;
+          padding-top: 0;
+        }
+      }
+      @media print {
+        .navrow {
+          position: static;
+        }
+        .menu-btn {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="wrap"><h1 class="page-title" id="top">Profile</h1></div>
+      <div class="navrow">
+        <div class="wrap bar">
+          <span class="navleft"></span>
+          <button
+            class="menu-btn"
+            aria-expanded="false"
+            aria-controls="mainnav"
+          >
+            Menu
+          </button>
+          <nav id="mainnav" aria-label="Main">
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#research">Research</a></li>
+              <li><a href="#education">Education</a></li>
+              <li><a href="#experience">Experience</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#skills">Skills</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <!-- HOME / PROFILE -->
+      <section id="home" class="band">
+        <div class="inner">
+          <div class="cols">
+            <div class="c65">
+              <div class="stack">
+                <p class="subtitle">Tasbiul Islam Nibir</p>
+                <p class="lede">
+                  Hi, I am Tasbiul, a statistician (MSc, Khulna University) and
+                  former doctoral researcher at Trinity College Dublin, with
+                  over five years of applied research in development,
+                  humanitarian response and social protection.
+                </p>
+                <p style="font-size: var(--fs-medium)">
+                  My work spans statistical and spatial modelling, mixed-method
+                  evaluation, survey design and data quality, and turning
+                  evidence into policy. I am currently developing national
+                  social insurance policy with Bangladesh’s Social Security Unit
+                  and GIZ, and I am looking for doctoral opportunities in
+                  applied statistics, evaluation methods and evidence for social
+                  policy.
+                </p>
+                <div class="roles">
+                  <p class="r">
+                    Research &amp; Documentation Officer: SSU under MoLE,
+                    HRManageWell &amp; GIZ, Dhaka, Bangladesh (2026–present)
+                  </p>
+                  <p class="r">
+                    Technical Specialist – MERL: iDE, Dhaka, Bangladesh
+                    (2024–2025)
+                  </p>
+                  <p class="r">
+                    MEAL Officer: Danish Refugee Council, Cox’s Bazar,
+                    Bangladesh (2023–2024)
+                  </p>
+                  <p class="r">
+                    <strong
+                      >Doctoral Researcher: Trinity College Dublin, Ireland
+                      (2022–2023)</strong
+                    >
+                  </p>
+                  <p class="r">
+                    MEAL Officer: Danish Refugee Council, Cox’s Bazar,
+                    Bangladesh (2021–2022)
+                  </p>
+                  <p class="r">
+                    Technical Officer – Program Quality, WASH: BRAC, Cox’s
+                    Bazar, Bangladesh (2020–2021)
+                  </p>
+                  <p class="r">
+                    MEAL Officer: Action Contre la Faim, Cox’s Bazar, Bangladesh
+                    (2020)
+                  </p>
+                  <p class="r">
+                    MEAL Officer: Shushilan, Cox’s Bazar, Bangladesh (2019–2020)
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="c35">
+              <div class="stack">
+                <img
+                  class="portrait"
+                  src="https://tnibir.github.io/assets/tasbiul-islam-nibir.jpg"
+                  alt="Portrait of Tasbiul Islam Nibir"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'flex';
+                  "
+                />
+                <div class="portrait-fallback" aria-hidden="true">TIN</div>
+                <div>
+                  <a
+                    class="btn"
+                    href="https://tnibir.github.io/assets/Tasbiul-Islam-Nibir-Resume.pdf"
+                    download
+                    >Download CV</a
+                  >
+                </div>
+                <div class="links">
+                  <a
+                    href="https://www.linkedin.com/in/tasbiul/"
+                    target="_blank"
+                    rel="noopener"
+                    >LinkedIn ↗</a
+                  >
+                  <a
+                    href="https://github.com/tnibir"
+                    target="_blank"
+                    rel="noopener"
+                    >GitHub ↗</a
+                  >
+                  <a
+                    href="https://tnibir-rshinycv.share.connect.posit.cloud/"
+                    target="_blank"
+                    rel="noopener"
+                    >Interactive R Shiny CV ↗</a
+                  >
+                  <a
+                    href="https://www.coursera.org/user/d307eb6f2216550d3c848b03baeebdf1"
+                    target="_blank"
+                    rel="noopener"
+                    >Coursera certificates ↗</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <b>5+ years</b><span>in MEAL, MERL &amp; research</span>
+            </div>
+            <div class="stat"><b>7</b><span>organisations</span></div>
+            <div class="stat">
+              <b>PhD research</b><span>Trinity College Dublin, 2022–23</span>
+            </div>
+            <div class="stat">
+              <b>MSc</b><span>Statistics, CGPA 3.65/4.00</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESEARCH -->
+      <section id="research" class="band grey">
+        <div class="inner">
+          <p class="kicker">Research</p>
+          <p class="subtitle">Research interests</p>
+          <div class="cols" style="margin-top: var(--sp-40)">
+            <div class="c65">
+              <div class="stack">
+                <p style="font-size: var(--fs-medium)">
+                  My research sits where applied statistics meets real-world
+                  decisions. Doctoral work at Trinity College Dublin on
+                  afforestation gave me a grounding in statistical and spatial
+                  modelling; years of field evaluation in humanitarian and
+                  development settings showed me how much policy depends on
+                  careful measurement. I want to keep building methods that are
+                  rigorous and still usable by the people who act on them.
+                </p>
+                <div class="xp-grid" style="margin-top: var(--sp-20)">
+                  <div>
+                    <h3>Statistical &amp; spatial modelling</h3>
+                    <p>
+                      Diversity–Interactions models, spatial metrics, simulation
+                      studies and model comparison.
+                    </p>
+                  </div>
+                  <div>
+                    <h3>Evaluation methodology</h3>
+                    <p>
+                      Mixed-method and quasi-experimental designs, sampling,
+                      measurement and data quality.
+                    </p>
+                  </div>
+                  <div>
+                    <h3>Social protection &amp; policy</h3>
+                    <p>
+                      Social insurance design, scheme projections and evidence
+                      synthesis for policy in Bangladesh.
+                    </p>
+                  </div>
+                  <div>
+                    <h3>Humanitarian data &amp; wellbeing</h3>
+                    <p>
+                      Food security, vulnerability and resilience measurement in
+                      refugee settings.
+                    </p>
+                  </div>
+                  <div>
+                    <h3>Time series &amp; forecasting</h3>
+                    <p>
+                      ARIMA/SARIMA, dynamic regression, state-space and
+                      volatility models with time-aware validation.
+                    </p>
+                  </div>
+                  <div>
+                    <h3>Reproducible research</h3>
+                    <p>
+                      R packages, parameterised reporting in Quarto, and open,
+                      documented code.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="c35">
+              <div class="stack">
+                <div>
+                  <h3 style="font-size: var(--fs-large); margin: 0 0 0.4rem">
+                    Doctoral research
+                  </h3>
+                  <p style="font-size: var(--fs-medium)">
+                    Trinity College Dublin, 2022–2023. Afforestation studied
+                    through statistical and spatial modelling: spatial metrics,
+                    Diversity–Interactions models on simulated forest data, and
+                    an R package for statistical model comparison.
+                  </p>
+                </div>
+                <div>
+                  <h3 style="font-size: var(--fs-large); margin: 0 0 0.4rem">
+                    Theses
+                  </h3>
+                  <ul class="plain">
+                    <li>
+                      <strong>MSc:</strong> Factors Affecting Academic
+                      Performance of University-Level Students: A Study at
+                      Khulna University
+                    </li>
+                    <li>
+                      <strong>BSc:</strong> Factors Affecting Child Mortality in
+                      Bangladesh: A Study Based on BDHS 2011 and 2014 Data
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 style="font-size: var(--fs-large); margin: 0 0 0.4rem">
+                    Research outputs
+                  </h3>
+                  <ul class="plain">
+                    <li>
+                      R package for statistical model comparison (doctoral work)
+                    </li>
+                    <li>
+                      <a
+                        href="https://github.com/tnibir/Time-Series-Models"
+                        target="_blank"
+                        rel="noopener"
+                        >Time-series modelling guide in R &amp; Python</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://tnibir.github.io/SSU-Bangladesh/"
+                        target="_blank"
+                        rel="noopener"
+                        >Social insurance policy projection tool</a
+                      >
+                    </li>
+                    <li>
+                      Evidence syntheses, country case studies and policy briefs
+                      (SSU / GIZ)
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section id="education" class="band">
+        <div class="inner">
+          <div class="cols">
+            <div class="c65">
+              <p class="kicker">Education</p>
+              <p class="subtitle" style="margin-bottom: var(--sp-30)">
+                Statistics, Khulna University
+              </p>
+              <div class="deg">
+                <h3 style="font-size: var(--fs-large); margin: 0 0 0.3rem">
+                  Master of Science, Statistics
+                </h3>
+                <p style="font-size: var(--fs-medium)">
+                  Thesis: Factors Affecting Academic Performance of
+                  University-Level Students: A Study at Khulna University.
+                </p>
+                <p class="r">
+                  Khulna University, Khulna, Bangladesh · 01/2020 · CGPA
+                  3.65/4.00
+                </p>
+              </div>
+              <div class="deg">
+                <h3 style="font-size: var(--fs-large); margin: 0 0 0.3rem">
+                  Bachelor of Science, Statistics
+                </h3>
+                <p style="font-size: var(--fs-medium)">
+                  Group project: Factors Affecting Child Mortality in
+                  Bangladesh: A Study Based on BDHS 2011 and 2014 Data.
+                </p>
+                <p class="r">
+                  Khulna University, Khulna, Bangladesh · 01/2018 · CGPA
+                  3.40/4.00
+                </p>
+              </div>
+            </div>
+            <div class="c35">
+              <p class="kicker">Certifications</p>
+              <ul class="plain">
+                <li>IBM Data Science Certificate</li>
+                <li>IBM Data Analyst Certificate</li>
+                <li>Google Project Management Certificate</li>
+                <li>Google Data Analytics Certificate</li>
+                <li>Applied Data Science Specialization</li>
+                <li>
+                  Data Science Fundamentals with Python and SQL Specialization
+                </li>
+                <li>
+                  Data Analysis and Visualization Foundations Specialization
+                </li>
+                <li>Introduction to Data Science Specialization</li>
+              </ul>
+              <p style="margin-top: 1rem">
+                <a
+                  class="btn ghost"
+                  href="https://www.coursera.org/user/d307eb6f2216550d3c848b03baeebdf1"
+                  target="_blank"
+                  rel="noopener"
+                  >Verify on Coursera</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="band grey">
+        <div class="inner">
+          <p class="kicker">Experience</p>
+          <p class="subtitle">Work history</p>
+
+          <article class="entry">
+            <div class="main">
+              <h3>Research and Documentation Officer</h3>
+              <p class="org">SSU under MoLE, HRManageWell &amp; GIZ</p>
+              <ul class="pts">
+                <li>
+                  Developing national social insurance policies guided by the
+                  National Social Security Strategy (phase 3).
+                </li>
+                <li>
+                  Working on Employment Injury (EIS), unemployment, maternity,
+                  sickness and old-age insurance policies, starting with the
+                  RMG, leather &amp; footwear and ship-breaking sectors.
+                </li>
+                <li>
+                  Producing evidence syntheses, country case studies, policy
+                  briefs and lessons learned for institutionalising social
+                  protection in Bangladesh.
+                </li>
+                <li>
+                  Building on pilot successes (e.g. scaling the EIS pilot to a
+                  nationwide scheme) and lessons from the universal pension
+                  scheme, through tripartite coordination.
+                </li>
+              </ul>
+            </div>
+            <div class="meta">
+              <span>02/2026 – Present</span><span>Dhaka, Bangladesh</span>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="main">
+              <h3>Technical Specialist – MERL</h3>
+              <p class="org">International Development Enterprises (iDE)</p>
+              <ul class="pts">
+                <li>
+                  Designed institutional MERL plans, logical frameworks,
+                  monitoring frameworks, project proposals, learning
+                  repositories and KPI revisions aligned with theories of
+                  change.
+                </li>
+                <li>
+                  Evaluated survey data and prepared reports while strengthening
+                  large-scale management information systems.
+                </li>
+                <li>
+                  Built real-time dashboards and automated reports with R Shiny,
+                  ggplot2, Plotly and r2d3.
+                </li>
+                <li>
+                  Supported gender-inclusive (TLTN), gender-responsive
+                  (Oporajita), WASH (BNA) and transformative climate (B4CA,
+                  CCSU) projects.
+                </li>
+                <li>
+                  Trained staff on data quality assurance, Most Significant
+                  Change, process tracing, outcome harvesting and AAER.
+                </li>
+                <li>
+                  Automated KoboToolbox-to-Google Sheets data flows through REST
+                  APIs and webhooks.
+                </li>
+                <li>
+                  Created a web-based asset system and a Python model that maps
+                  project indicators to SDG indicators.
+                </li>
+              </ul>
+            </div>
+            <div class="meta">
+              <span>02/2024 – 12/2025</span><span>Dhaka, Bangladesh</span>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="main">
+              <h3>MEAL Officer</h3>
+              <p class="org">Danish Refugee Council (DRC)</p>
+              <ul class="pts">
+                <li>
+                  Coordinated MEAL support for livelihood, protection and
+                  site-management projects across six refugee camps.
+                </li>
+                <li>
+                  Updated MEAL plans, logical frameworks, IPTTs and Power BI
+                  performance dashboards.
+                </li>
+                <li>
+                  Delivered baseline, endline and post-distribution monitoring
+                  studies from tool design through reporting.
+                </li>
+                <li>
+                  Assessed accountability and programme quality through CHS
+                  surveys and routine field monitoring; supported proposal
+                  writing.
+                </li>
+              </ul>
+            </div>
+            <div class="meta">
+              <span>08/2023 – 01/2024</span><span>Cox’s Bazar, Bangladesh</span>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="main">
+              <h3>Doctoral Researcher</h3>
+              <p class="org">Trinity College Dublin (TCD)</p>
+              <ul class="pts">
+                <li>
+                  Conducted doctoral research on afforestation using statistical
+                  and spatial modelling.
+                </li>
+                <li>
+                  Developed spatial metrics and applied Diversity–Interactions
+                  models to simulated forest data.
+                </li>
+                <li>
+                  Ran simulation studies and developed an R package for
+                  statistical model comparison.
+                </li>
+              </ul>
+            </div>
+            <div class="meta">
+              <span>02/2022 – 03/2023</span><span>Dublin, Ireland</span>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="main">
+              <h3>MEAL Officer</h3>
+              <p class="org">Danish Refugee Council (DRC)</p>
+              <ul class="pts">
+                <li>
+                  Strengthened MEAL systems for livelihood and WASH projects
+                  across four refugee camps.
+                </li>
+                <li>
+                  Structured logical frameworks, MEAL plans and performance
+                  indicator tracking tables.
+                </li>
+                <li>
+                  Executed mixed-method baseline, endline and post-distribution
+                  monitoring studies.
+                </li>
+                <li>
+                  Measured food security, vulnerability and resilience using FCS
+                  and negative coping indicators.
+                </li>
+              </ul>
+            </div>
+            <div class="meta">
+              <span>05/2021 – 02/2022</span><span>Cox’s Bazar, Bangladesh</span>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="main">
+              <h3>Technical Officer – Program Quality, WASH</h3>
+              <p class="org">BRAC</p>
+              <ul class="pts">
+                <li>
+                  Delivered quality assurance for a UNICEF-funded WASH programme
+                  across three refugee camps.
+                </li>
+                <li>
+                  Drafted hygiene guidance, project proposals and IEC materials;
+                  supported a proposal that secured a project extension.
+                </li>
+                <li>
+                  Supervised four field facilitators and maintained
+                  complaint-response and facility-monitoring systems.
+                </li>
+                <li>
+                  Planned a KAPB study and produced Python, LaTeX and
+                  VBA-enabled Excel reports.
+                </li>
+              </ul>
+            </div>
+            <div class="meta">
+              <span>12/2020 – 04/2021</span><span>Cox’s Bazar, Bangladesh</span>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="main">
+              <h3>MEAL Officer</h3>
+              <p class="org">Action Contre la Faim (ACF)</p>
+              <ul class="pts">
+                <li>
+                  Oversaw monitoring for food security, WASH and nutrition
+                  projects across five refugee camps.
+                </li>
+                <li>
+                  Formulated logical frameworks, MEAL plans and tools for
+                  quantitative and qualitative assessments.
+                </li>
+                <li>
+                  Produced dashboards, evaluation reports and facility maps with
+                  Tableau and QGIS.
+                </li>
+                <li>
+                  Managed data collection, cleaning, validation, analysis and
+                  reporting with R and Python.
+                </li>
+              </ul>
+            </div>
+            <div class="meta">
+              <span>02/2020 – 11/2020</span><span>Cox’s Bazar, Bangladesh</span>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="main">
+              <h3>MEAL Officer</h3>
+              <p class="org">Shushilan</p>
+              <ul class="pts">
+                <li>
+                  Established data-flow systems and monitoring processes for an
+                  IOM-funded WASH project in Camp 12.
+                </li>
+                <li>
+                  Configured KoboToolbox tools and mapped WASH facilities with
+                  QGIS.
+                </li>
+                <li>
+                  Trained project staff on data collection and quality; prepared
+                  monthly, 4W and 5W reports.
+                </li>
+                <li>
+                  Analysed programme data in SPSS and represented the
+                  organisation in coordination meetings.
+                </li>
+              </ul>
+            </div>
+            <div class="meta">
+              <span>10/2019 – 02/2020</span><span>Cox’s Bazar, Bangladesh</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="band">
+        <div class="inner">
+          <p class="kicker">Projects</p>
+          <p class="subtitle">Selected work</p>
+          <div class="proj-grid">
+            <div class="proj">
+              <h3>Bangladesh Social Insurance Policy Projection Tool</h3>
+              <p>
+                A browser-based policy hub built with Bangladesh’s Social
+                Security Unit, offering editable, simplified projections for
+                employment injury, maternity, unemployment and old-age
+                insurance.
+              </p>
+              <p class="tags">
+                Scenario modelling · Policy research · Projection logic · D3.js
+              </p>
+              <div class="acts">
+                <a
+                  class="btn ghost"
+                  href="https://tnibir.github.io/SSU-Bangladesh/"
+                  target="_blank"
+                  rel="noopener"
+                  >Live demo</a
+                ><a
+                  class="btn ghost"
+                  href="https://github.com/tnibir/SSU-Bangladesh"
+                  target="_blank"
+                  rel="noopener"
+                  >Source</a
+                >
+              </div>
+            </div>
+            <div class="proj">
+              <h3>EIS Accident Risk-Zone Mapping</h3>
+              <p>
+                An interactive browser map that groups accident buffers into
+                risk zones and scores risky route sections for the Employment
+                Injury Scheme.
+              </p>
+              <p class="tags">
+                Leaflet · Turf.js · Geospatial analysis · JavaScript
+              </p>
+              <div class="acts">
+                <a
+                  class="btn ghost"
+                  href="https://tnibir.github.io/EIS-Accident-RiskZone-Mapping/"
+                  target="_blank"
+                  rel="noopener"
+                  >Live demo</a
+                ><a
+                  class="btn ghost"
+                  href="https://github.com/tnibir/EIS-Accident-RiskZone-Mapping"
+                  target="_blank"
+                  rel="noopener"
+                  >Source</a
+                >
+              </div>
+            </div>
+            <div class="proj">
+              <h3>Potrow</h3>
+              <p>
+                A platform for real-time quizzes, assessments and interactive
+                presentations: hosts share one PIN and participants answer from
+                their phones.
+              </p>
+              <p class="tags">
+                Live sessions · Quiz &amp; presentation editors · Analytics
+              </p>
+              <div class="acts">
+                <a
+                  class="btn ghost"
+                  href="https://potrow.com/"
+                  target="_blank"
+                  rel="noopener"
+                  >Visit site</a
+                >
+              </div>
+            </div>
+            <div class="proj">
+              <h3>D3 Local Chart Templates</h3>
+              <p>
+                A library of 147 standalone, reusable charts with sample data,
+                documentation, keyboard interactions and local SVG/PNG export.
+              </p>
+              <p class="tags">D3.js · Accessible interaction · Reusable</p>
+              <div class="acts">
+                <a
+                  class="btn ghost"
+                  href="https://github.com/tnibir/D3-Local-Chart-Templates"
+                  target="_blank"
+                  rel="noopener"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+            <div class="proj">
+              <h3>Monitoring &amp; MEAL Guideline Library</h3>
+              <p>
+                An evolving library on MEAL governance, results frameworks,
+                monitoring, evaluation, accountability, learning and preparation
+                for senior practice.
+              </p>
+              <p class="tags">MEAL governance · Standards · Worked examples</p>
+              <div class="acts">
+                <a
+                  class="btn ghost"
+                  href="https://github.com/tnibir/Monitoring-Guideline"
+                  target="_blank"
+                  rel="noopener"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+            <div class="proj">
+              <h3>Field-to-Dashboard Data Pipeline</h3>
+              <p>
+                A low-cost automated flow linking KoboToolbox forms to Google
+                Sheets and stakeholder dashboards through APIs, scripts and
+                scheduled triggers.
+              </p>
+              <p class="tags">
+                KoboToolbox · REST API · Apps Script · Looker Studio
+              </p>
+            </div>
+            <div class="proj">
+              <h3>Project-to-SDG Indicator Matching</h3>
+              <p>
+                A semantic matching model that ranks the most relevant SDG
+                indicators for project KPIs, with human review of the results.
+              </p>
+              <p class="tags">
+                Python · Sentence embeddings · SDGs · Decision support
+              </p>
+            </div>
+            <div class="proj">
+              <h3>Time-Series Analysis in R &amp; Python</h3>
+              <p>
+                A reproducible guide to baselines, ARIMA/SARIMA, dynamic
+                regression, state-space and volatility models, with time-aware
+                validation.
+              </p>
+              <p class="tags">R · Python · Forecasting · Reproducibility</p>
+              <div class="acts">
+                <a
+                  class="btn ghost"
+                  href="https://github.com/tnibir/Time-Series-Models"
+                  target="_blank"
+                  rel="noopener"
+                  >Notebooks</a
+                >
+              </div>
+            </div>
+            <div class="proj">
+              <h3>Parametric Reporting Workflow</h3>
+              <p>
+                An R and Quarto workflow that turns one dataset into consistent,
+                segmented reports in a single run.
+              </p>
+              <p class="tags">R · Quarto · Parameterised reports · QA</p>
+              <div class="acts">
+                <a
+                  class="btn ghost"
+                  href="https://github.com/tnibir/R-Parametric-Report-QMD"
+                  target="_blank"
+                  rel="noopener"
+                  >Repository</a
+                >
+              </div>
+            </div>
+            <div class="proj">
+              <h3>Kusician Online</h3>
+              <p>
+                A living directory and archive of Khulna University’s musical
+                community, linking musicians, bands and organisations with
+                stories, videos and updates.
+              </p>
+              <p class="tags">
+                Community directory · Publishing · Digital archive
+              </p>
+              <div class="acts">
+                <a
+                  class="btn ghost"
+                  href="https://kusician.online/"
+                  target="_blank"
+                  rel="noopener"
+                  >Visit site</a
+                >
+              </div>
+            </div>
+            <div class="proj">
+              <h3>Agnibeena Entertainment</h3>
+              <p>
+                A creative platform reimagining Eastern cultures through games,
+                music and animation, where I lead operations, development and
+                quality control.
+              </p>
+              <p class="tags">
+                Product operations · Web development · Quality control
+              </p>
+              <div class="acts">
+                <a
+                  class="btn ghost"
+                  href="https://agnibeena.com/"
+                  target="_blank"
+                  rel="noopener"
+                  >Visit site</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="band grey">
+        <div class="inner">
+          <p class="kicker">Skills</p>
+          <p class="subtitle" style="margin-bottom: var(--sp-30)">
+            Tools &amp; strengths
+          </p>
+          <div class="cols">
+            <div class="c65">
+              <table class="skills">
+                <tr>
+                  <th>Data analysis</th>
+                  <td>R, Python, SPSS, Stata, MATLAB, GNU Octave, Orange</td>
+                </tr>
+                <tr>
+                  <th>Visualization &amp; BI</th>
+                  <td>
+                    Power BI, Tableau, R Shiny, ggplot2, Plotly, r2d3,
+                    Matplotlib, D3.js
+                  </td>
+                </tr>
+                <tr>
+                  <th>Data &amp; reporting</th>
+                  <td>
+                    KoboToolbox, Excel, Google Sheets, MIS, DHIS2, SQLite,
+                    MySQL, MS Access, LaTeX, Markdown
+                  </td>
+                </tr>
+                <tr>
+                  <th>GIS</th>
+                  <td>QGIS, ArcGIS, Leaflet</td>
+                </tr>
+                <tr>
+                  <th>Automation &amp; development</th>
+                  <td>JavaScript, VBA, REST APIs, webhooks, HTML, CSS</td>
+                </tr>
+                <tr>
+                  <th>Productivity &amp; design</th>
+                  <td>
+                    Word, PowerPoint, Visio, Project, Photoshop, Illustrator,
+                    Inkscape
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="c35">
+              <h3 style="font-size: var(--fs-large); margin: 0 0 0.5rem">
+                Interpersonal
+              </h3>
+              <div class="chips">
+                <span class="chip">Stakeholder communication</span
+                ><span class="chip">Cross-functional collaboration</span>
+                <span class="chip">Facilitation &amp; training</span
+                ><span class="chip">Analytical problem-solving</span>
+                <span class="chip">Team supervision</span
+                ><span class="chip">Adaptability</span>
+                <span class="chip">Priority management</span
+                ><span class="chip">Knowledge sharing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="band">
+        <div class="inner">
+          <div class="cols">
+            <div class="c65">
+              <div class="stack">
+                <p class="kicker" style="margin: 0">Contact</p>
+                <p class="subtitle">
+                  Open to doctoral positions and research collaborations.
+                </p>
+                <p class="contact-big">
+                  <a href="mailto:tasbiul.nibir@gmail.com"
+                    >tasbiul.nibir@gmail.com</a
+                  >
+                </p>
+                <p style="font-size: var(--fs-medium)">
+                  <a href="tel:+8801789465406">+880 1789 465406</a> · Dhaka,
+                  Bangladesh
+                </p>
+              </div>
+            </div>
+            <div class="c35">
+              <div class="stack">
+                <div>
+                  <a class="btn" href="mailto:tasbiul.nibir@gmail.com"
+                    >Send an email</a
+                  >
+                </div>
+                <div class="links">
+                  <a
+                    href="https://www.linkedin.com/in/tasbiul/"
+                    target="_blank"
+                    rel="noopener"
+                    >LinkedIn ↗</a
+                  >
+                  <a
+                    href="https://github.com/tnibir"
+                    target="_blank"
+                    rel="noopener"
+                    >GitHub ↗</a
+                  >
+                  <a
+                    href="https://tnibir-rshinycv.share.connect.posit.cloud/"
+                    target="_blank"
+                    rel="noopener"
+                    >R Shiny CV ↗</a
+                  >
+                  <a
+                    href="https://tnibir.github.io/assets/Tasbiul-Islam-Nibir-Resume.pdf"
+                    download
+                    >Résumé (PDF) ↓</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="yr">2026</span> Tasbiul Islam Nibir</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+
+    <script>
+      (function () {
+        var y = document.getElementById("yr");
+        if (y) y.textContent = new Date().getFullYear();
+        var header = document.querySelector(".navrow");
+        var nav = document.getElementById("mainnav");
+        var btn = document.querySelector(".menu-btn");
+        btn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open);
+          btn.textContent = open ? "Close" : "Menu";
+        });
+        var links = [].slice.call(nav.querySelectorAll("a"));
+        links.forEach(function (a) {
+          a.addEventListener("click", function () {
+            nav.classList.remove("open");
+            btn.setAttribute("aria-expanded", "false");
+            btn.textContent = "Menu";
+          });
+        });
+        function onScroll() {
+          header.classList.toggle(
+            "scrolled",
+            header.getBoundingClientRect().top <= 0 && window.scrollY > 8,
+          );
+          var pos = window.scrollY + header.offsetHeight + 40,
+            current = links[0];
+          links.forEach(function (a) {
+            var s = document.querySelector(a.getAttribute("href"));
+            if (s && s.offsetTop <= pos) current = a;
+          });
+          if (
+            window.innerHeight + window.scrollY >=
+            document.body.scrollHeight - 4
+          )
+            current = links[links.length - 1];
+          links.forEach(function (a) {
+            var on = a === current;
+            a.classList.toggle("current", on);
+            if (on) a.setAttribute("aria-current", "true");
+            else a.removeAttribute("aria-current");
+          });
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      })();
+    </script>
+  </body>
+</html>
